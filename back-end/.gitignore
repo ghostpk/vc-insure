@@ -1,0 +1,6 @@
+.env
+*.log
+# ไฟล์ REP/Statement ที่อัปโหลดมีชื่อและเลขบัตรผู้ป่วย ห้าม commit
+storage/*
+!storage/.gitkeep
+!storage/.htaccess

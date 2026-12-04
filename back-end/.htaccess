@@ -1,0 +1,40 @@
+# ปิดกั้นไฟล์ที่ห้ามให้เข้าถึงผ่านเว็บ
+# ถ้าโฟลเดอร์นี้เป็น document root ไม่กั้นไว้จะเปิดดู .env ผ่านเบราว์เซอร์ได้ตรงๆ
+
+<FilesMatch "^\.env">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<FilesMatch "\.(log|sql|md|json|ini)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# โค้ดภายในที่ไม่ใช่ทางเข้า: ให้เข้าได้เฉพาะ index.php
+<FilesMatch "^(Config|Crypto|connect|InsureController)\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# ไฟล์ที่อัปโหลด (REP ฯลฯ มีชื่อ+เลขบัตร) และสคริปต์ CLI ห้ามเปิดผ่านเว็บ
+RedirectMatch 404 ^/(?:.*/)?(storage|bin|migrations|models|his|src|tools)(/|$)
+# router.php ใช้กับ php -S ตอน dev เท่านั้น
+RedirectMatch 404 ^/(?:.*/)?router\.php$
+
+Options -Indexes

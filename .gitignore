@@ -1,0 +1,22 @@
+# ความลับ — ห้ามขึ้น git (.env ของจริงอยู่บนเซิร์ฟเวอร์เท่านั้น)
+.env
+.env.*
+!.env.example
+# สำเนา proxy ที่ใส่ PROXY_KEY จริงไว้อัปโหลดขึ้นเซิร์ฟเวอร์
+*.local.php
+
+# ไฟล์ REP/Statement จริงมีชื่อและเลขบัตรผู้ป่วย
+doc/eclaim_*.xls
+back-end/storage/*
+!back-end/storage/.gitkeep
+!back-end/storage/.htaccess
+
+# build / dependency / log
+node_modules/
+front-end/dist/
+*.tsbuildinfo
+*.log
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
